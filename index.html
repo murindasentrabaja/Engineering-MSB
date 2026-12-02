@@ -292,7 +292,7 @@ body{overscroll-behavior:none}
 .mo{display:flex}.grp.mo{display:block}.nav{min-height:48px}
 #top{flex-wrap:nowrap;padding:8px 10px;border-radius:18px}
 #top h2{font-size:17px;text-overflow:ellipsis}
-#clk,#shb,#smb,#out{display:none}
+#clk,#shb,#smb,#dcb,#out{display:none}
 .tb{width:44px;height:44px}.usr{padding:3px;border-radius:50%}
 /* login */
 #login{overflow-y:auto;padding:16px}#cv{position:fixed}#lc{margin:auto;padding:30px 22px;width:min(400px,100%)}
@@ -370,6 +370,7 @@ a.nv2{text-decoration:none}
    <div id="clk"><b id="ct"></b><small id="cd"></small></div>
    <button class="tb wd" id="shb" title="Buka spreadsheet Sales Order"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M4 9h16M4 15h16M10 9v12"/></svg><span class="l">Sheet SO</span></button>
    <button class="tb wd" id="smb" title="Buka Sasaran Mutu Engineering"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg><span class="l">Sasaran Mutu</span></button>
+   <button class="tb wd" id="dcb" title="Buka Drawing Control"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg><span class="l">Drawing Control</span></button>
    <button class="tb" id="rf" title="Muat ulang data" aria-label="Muat ulang data"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg></button>
    <div class="usr"><div><b id="un"></b><small id="ur"></small></div><span class="av" id="av"></span></div>
    <button class="tb" id="out" title="Keluar">🚪</button></header>
@@ -379,10 +380,10 @@ a.nv2{text-decoration:none}
 <div id="ov"><div id="md"></div></div>
 <div id="sh"><div class="hd"><b>Spreadsheet · Sales Order</b><a class="tb wd" id="sht" target="_blank" rel="noopener"><span>↗</span><span class="l">Tab baru</span></a><button class="tb" id="shx" aria-label="Tutup">✖</button></div><iframe id="shf" title="Sheet Sales Order"></iframe></div><div id="sm" aria-hidden="true"><div class="smw" role="dialog" aria-modal="true" aria-label="Sasaran Mutu"><i class="smg"></i>
  <div class="smh"><div class="sml"><button class="sd r" id="smx" aria-label="Tutup jendela" title="Tutup"></button><button class="sd g" id="smz" aria-label="Perbesar atau perkecil jendela" title="Perbesar / perkecil"></button></div>
-  <div class="smt"><span class="smk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span><div><b>Sasaran Mutu</b><small>Pencapaian sasaran mutu Engineering</small></div></div>
+  <div class="smt"><span class="smk" id="smk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span><div><b id="smtt">Sasaran Mutu</b><small id="smts">Pencapaian sasaran mutu Engineering</small></div></div>
   <button class="tb" id="smr" title="Muat ulang" aria-label="Muat ulang"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg></button>
   <a class="tb wd" id="smn" target="_blank" rel="noopener"><span>↗</span><span class="l">Tab baru</span></a></div>
- <div class="smc"><div class="smp"><i></i></div><div class="sms"><div class="smo"></div><span>Memuat Sasaran Mutu…</span><a id="smh" target="_blank" rel="noopener" hidden>Terlalu lama? Buka di tab baru</a></div><iframe id="smf" title="Sasaran Mutu Engineering" allow="fullscreen"></iframe></div>
+ <div class="smc"><div class="smp"><i></i></div><div class="sms"><div class="smo"></div><span id="smls">Memuat Sasaran Mutu…</span><a id="smh" target="_blank" rel="noopener" hidden>Terlalu lama? Buka di tab baru</a></div><iframe id="smf" title="Sasaran Mutu Engineering" allow="fullscreen"></iframe></div>
 </div></div>
 <div id="toast"></div>
 
@@ -432,17 +433,20 @@ document.querySelectorAll('[data-lg]').forEach(i=>i.src=LOGO);document.querySele
 (function(){const t=$('#ct'),d=$('#cd'),k=()=>{const n=new Date();t.textContent=n.toLocaleTimeString('id-ID',{hour12:false}).replace(/\./g,':');d.textContent=n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};k();setInterval(k,1000)})();
 $('#shb').onclick=()=>{if(matchMedia('(max-width:860px)').matches){window.open(SHEET_URL,'_blank','noopener');return}const f=$('#shf');if(!f.dataset.l){f.src=SHEET_URL.replace('?gid','?rm=minimal&gid');f.dataset.l=1}$('#sh').classList.add('on')};
 $('#sht').href=SHEET_URL;$('#shx').onclick=()=>$('#sh').classList.remove('on');
-/* ===== Jendela Sasaran Mutu (inframe) ===== */
+/* ===== Jendela inframe: Sasaran Mutu & Drawing Control ===== */
 const SM_URL='https://murindasentrabaja.github.io/Sarmut_Engineering/';
-(()=>{const sm=$('#sm'),w=sm.querySelector('.smw'),f=$('#smf'),bd=sm.querySelector('.smc'),hint=$('#smh'),btn=$('#smb');let ft;
+const DC_URL='https://murindasentrabaja.github.io/Drawing-Control/';
+(()=>{const sm=$('#sm'),w=sm.querySelector('.smw'),f=$('#smf'),bd=sm.querySelector('.smc'),hint=$('#smh');let ft,cur=null,from=null;
+const ICO={sm:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',dc:'<path d="M6 3h9l3 3v15H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/>'};
+const APP={sm:{url:SM_URL,t:'Sasaran Mutu',s:'Pencapaian sasaran mutu Engineering',btn:$('#smb')},dc:{url:DC_URL,t:'Drawing Control',s:'Kontrol dan pengelolaan gambar kerja',btn:$('#dcb')}};
 const ready=()=>{clearTimeout(ft);bd.classList.add('ok');hint.hidden=true};
-const go=bust=>{bd.classList.remove('ok');hint.hidden=true;clearTimeout(ft);ft=setTimeout(()=>{if(!bd.classList.contains('ok'))hint.hidden=false},9000);f.src=bust?SM_URL+'?r='+Date.now():SM_URL};
+const go=bust=>{const u=APP[cur].url;bd.classList.remove('ok');hint.hidden=true;clearTimeout(ft);ft=setTimeout(()=>{if(!bd.classList.contains('ok'))hint.hidden=false},9000);f.src=bust?u+'?r='+Date.now():u};
 f.addEventListener('load',()=>{if(f.dataset.l)ready()});
-const open=()=>{const b=(btn.getClientRects().length?btn:w).getBoundingClientRect();w.style.setProperty('--ox',(b.left+b.width/2-w.offsetLeft)+'px');w.style.setProperty('--oy',(b.top+b.height/2-w.offsetTop)+'px');
- if(!f.dataset.l){f.dataset.l=1;go()}try{history.pushState({sm:1},'')}catch(_){}sm.classList.add('on');sm.setAttribute('aria-hidden','false');setTimeout(()=>$('#smx').focus(),60)};
-const hide=()=>{sm.classList.remove('on');sm.setAttribute('aria-hidden','true');btn.focus()};const close=()=>{if(history.state&&history.state.sm)history.back();else hide()};addEventListener('popstate',()=>{if(sm.classList.contains('on'))hide()});
-btn.onclick=open;$('#smx').onclick=close;$('#smr').onclick=()=>go(1);$('#smz').onclick=()=>sm.classList.toggle('mx');
-$('#smn').href=SM_URL;hint.href=SM_URL;
+const open=k=>{const a=APP[k],btn=a.btn,r=(btn.getClientRects().length?btn:w).getBoundingClientRect();from=btn;w.style.setProperty('--ox',(r.left+r.width/2-w.offsetLeft)+'px');w.style.setProperty('--oy',(r.top+r.height/2-w.offsetTop)+'px');
+ if(cur!==k){cur=k;$('#smtt').textContent=a.t;$('#smts').textContent=a.s;$('#smk svg').innerHTML=ICO[k];$('#smls').textContent='Memuat '+a.t+'…';f.title=a.t;$('#smn').href=a.url;hint.href=a.url;f.dataset.l=1;go()}
+ try{history.pushState({sm:1},'')}catch(_){}sm.classList.add('on');sm.setAttribute('aria-hidden','false');setTimeout(()=>$('#smx').focus(),60)};
+const hide=()=>{sm.classList.remove('on');sm.setAttribute('aria-hidden','true');if(from)from.focus()};const close=()=>{if(history.state&&history.state.sm)history.back();else hide()};addEventListener('popstate',()=>{if(sm.classList.contains('on'))hide()});
+APP.sm.btn.onclick=()=>open('sm');APP.dc.btn.onclick=()=>open('dc');$('#smx').onclick=close;$('#smr').onclick=()=>go(1);$('#smz').onclick=()=>sm.classList.toggle('mx');
 sm.addEventListener('mousedown',e=>{if(e.target===sm)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sm.classList.contains('on'))close()});
 })();
@@ -635,8 +639,8 @@ try{if(localStorage.getItem('erp_pd'))document.body.classList.add('pd')}catch(_)
 V.addEventListener('mouseover',e=>{const td=e.target.closest('td');if(td&&!td.title&&td.scrollWidth>td.clientWidth+1)td.title=td.textContent});
 
 /* ===== PONSEL v2 ===== */
-function MOBX(){const u=S.user;return `<div class="grp mo">PINTASAN</div><a class="nv2 mo" data-x="so" href="${SHEET_URL}" target="_blank" rel="noopener"><span class="ic" style="--c1:#22c55e;--c2:#14b8a6"><i>📑</i></span><span>Sheet Sales Order<small style="display:block;font-weight:500;font-size:11.5px;color:#64748b">Dibuka di browser</small></span></a><button class="nv2 mo" data-x="sm"><span class="ic" style="--c1:#f59e0b;--c2:#ef4444"><i>🎯</i></span>Sasaran Mutu</button><div class="grp mo">AKUN</div><div class="pf mo"><span class="av">${esc(u.nama.charAt(0).toUpperCase())}</span><div><b>${esc(u.nama)}</b><small>${esc(u.role)}</small></div></div><button class="nv2 mo" data-x="out"><span class="ic" style="--c1:#ef4444;--c2:#be123c"><i>🚪</i></span>Keluar</button>`}
-$('#nav').addEventListener('click',e=>{const b=e.target.closest('.nv2');if(!b)return;closeSb();if(b.dataset.x==='so')return;({so:()=>$('#shb').click(),sm:()=>$('#smb').click(),out:()=>logout()})[b.dataset.x]()});
+function MOBX(){const u=S.user;return `<div class="grp mo">PINTASAN</div><a class="nv2 mo" data-x="so" href="${SHEET_URL}" target="_blank" rel="noopener"><span class="ic" style="--c1:#22c55e;--c2:#14b8a6"><i>📑</i></span><span>Sheet Sales Order<small style="display:block;font-weight:500;font-size:11.5px;color:#64748b">Dibuka di browser</small></span></a><button class="nv2 mo" data-x="sm"><span class="ic" style="--c1:#f59e0b;--c2:#ef4444"><i>🎯</i></span>Sasaran Mutu</button><button class="nv2 mo" data-x="dc"><span class="ic" style="--c1:#2f7bea;--c2:#0f3f8f"><i>📐</i></span>Drawing Control</button><div class="grp mo">AKUN</div><div class="pf mo"><span class="av">${esc(u.nama.charAt(0).toUpperCase())}</span><div><b>${esc(u.nama)}</b><small>${esc(u.role)}</small></div></div><button class="nv2 mo" data-x="out"><span class="ic" style="--c1:#ef4444;--c2:#be123c"><i>🚪</i></span>Keluar</button>`}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('.nv2');if(!b)return;closeSb();if(b.dataset.x==='so')return;({so:()=>$('#shb').click(),sm:()=>$('#smb').click(),dc:()=>$('#dcb').click(),out:()=>logout()})[b.dataset.x]()});
 V.addEventListener('change',e=>{if(e.target.id==='srt'){S.si=+e.target.value;S.sd=1;draw(1)}});
 V.addEventListener('click',e=>{
  if(e.target.closest('#sdb')){if(S.si>=0){S.sd*=-1;draw(1)}else toast('Pilih kolom urutan terlebih dahulu');return}
