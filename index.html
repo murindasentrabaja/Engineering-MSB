@@ -394,6 +394,35 @@ tbody tr:not(.gh):hover td{background:#eaf2ff}}
 .lst li.on{color:#fff}.lst li.on::before{border-color:#5eb0ff;border-top-color:transparent;animation:spin .8s linear infinite}
 .lst li.ok{color:rgba(255,255,255,.88)}
 .lst li.ok::before{border-color:#22c55e;background:#22c55e center/10px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E")}
+
+/* ===== SIDEBAR FOLDER ===== */
+.fold{margin-bottom:6px}
+.fh{width:100%;display:flex;align-items:center;gap:10px;padding:7px 8px;border:0;border-radius:12px;background:transparent;cursor:pointer;color:#334155;font-weight:800;font-size:11.5px;letter-spacing:1px;text-align:left;transition:background .2s,transform .15s}
+.fh:hover{background:#f1f5fb}.fh:active{transform:scale(.97)}.fh:focus-visible{outline:2px solid #2563eb;outline-offset:1px}
+.fi{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#eef2f8;color:#64748b;transition:background .35s,color .35s,transform .5s var(--sp)}
+.fi svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+.fi .fl{fill:currentColor;fill-opacity:.2;transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s var(--sp)}
+.fold.open .fi{background:#e1ecff;color:#2563eb;transform:rotate(-6deg) scale(1.08)}.fold.open .fl{transform:skewX(-14deg) scaleY(.76)}
+.ft{flex:1;min-width:0;white-space:nowrap}
+.fc{font-style:normal;font-size:10.5px;min-width:20px;padding:2px 6px;border-radius:99px;text-align:center;background:#eef2f8;color:#64748b;transition:.3s}
+.fold.open .fc,.fold:not(.open):has(.nav.on) .fc{background:#2563eb;color:#fff}
+.fold:not(.open):has(.nav.on) .fc{box-shadow:0 0 0 3px rgba(37,99,235,.2)}
+.chv{width:16px;height:16px;flex:none;stroke:#94a3b8;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--sp)}
+.fold.open .chv{transform:rotate(90deg)}
+.fb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+.fold.open>.fb{grid-template-rows:1fr}
+.fx{min-height:0;overflow:hidden;margin:2px 0 0 15px;padding-left:9px;border-left:2px solid #e2e8f0;visibility:hidden;transition:visibility 0s .5s,border-color .4s}
+.fold.open .fx{visibility:visible;border-color:#bfd3f7;transition:visibility 0s,border-color .4s}
+.fold .nav{overflow:hidden;opacity:0;transform:translateX(-16px) scale(.96);transition:opacity .2s,transform .25s,background .2s,color .2s}
+.fold.open .nav{opacity:1;transform:none;transition:opacity .35s calc(var(--i)*45ms + 60ms),transform .5s calc(var(--i)*45ms + 60ms) var(--sp),background .2s,color .2s}
+#side .nav.on::before{left:0;animation:nbar .45s var(--sp)}@keyframes nbar{from{transform:scaleY(0)}}
+.nav.hit::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 20%,rgba(37,99,235,.28) 50%,transparent 80%);transform:translateX(-120%);animation:nsw .7s ease-out}
+@keyframes nsw{to{transform:translateX(120%)}}
+.nav.hit .ic{animation:ipop .6s var(--sp)}@keyframes ipop{35%{transform:scale(1.2) rotate(-12deg)}}
+#view.vfx{animation:vin .5s cubic-bezier(.2,.8,.2,1)}@keyframes vin{from{opacity:0;transform:translateY(16px) scale(.985)}}
+#ttl>span{display:inline-block;animation:ipop .7s var(--sp)}
+@media(min-width:861px){#app.col .fh{height:1px;padding:0;margin:10px 8px;background:rgba(15,63,143,.15);border-radius:0;overflow:hidden}#app.col .fh>*{display:none}#app.col .fb{grid-template-rows:1fr}#app.col .fx{margin:0;padding:0;border:0;visibility:visible}#app.col .fold .nav{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fb,.fold .nav,.fi,.fl,.chv{transition-duration:.01s!important;transition-delay:0s!important}.nav.hit::after,.nav.hit .ic,#view.vfx,#ttl>span{animation:none}}
 </style></head><body>
 
 <div id="load"><div class="ls"><div class="lo"><svg viewBox="0 0 120 120"><circle class="t" cx="60" cy="60" r="52"/><circle class="g" cx="60" cy="60" r="52"/></svg><img data-ic alt=""></div>
@@ -520,10 +549,25 @@ sm.addEventListener('mousedown',e=>{if(e.target===sm)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sm.classList.contains('on'))close()});
 })();
 
+/* ===== sidebar folder ===== */
+const FK='erp_fold',FDEF=['UTAMA','TRANSAKSI'];let FS={};try{FS=JSON.parse(localStorage.getItem(FK)||'{}')||{}}catch(e){}
+const FIC='<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path class="fl" d="M3 11h18v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+function foldify(){const nav=$('#nav');let b=null,c=null;[...nav.children].forEach(el=>{
+ if(el.classList.contains('grp')&&!el.classList.contains('mo')){const nm=el.textContent.trim(),o=FS[nm]!==undefined?!!FS[nm]:FDEF.includes(nm);
+  c=document.createElement('div');c.className='fold'+(o?' open':'');c.dataset.f=nm;
+  c.innerHTML=`<button class="fh" aria-expanded="${o}"><span class="fi">${FIC}</span><span class="ft">${esc(nm)}</span><em class="fc">0</em><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div class="fb"><div class="fx"></div></div>`;
+  nav.insertBefore(c,el);el.remove();b=c.querySelector('.fx')}
+ else if(b&&el.classList.contains('nav')){el.style.setProperty('--i',b.children.length);b.appendChild(el);c.querySelector('.fc').textContent=b.children.length}
+ else b=null})}
+function toggleFold(f,force){const o=force!==undefined?force:!f.classList.contains('open');f.classList.toggle('open',o);f.querySelector('.fh').setAttribute('aria-expanded',o);FS[f.dataset.f]=o?1:0;try{localStorage.setItem(FK,JSON.stringify(FS))}catch(e){}}
+function foldSync(k,force){if(force)return;const a=document.querySelector('.nav[data-k="'+k+'"]'),f=a&&a.closest('.fold');if(f&&!f.classList.contains('open'))toggleFold(f,true)}
+function hit(a){a.classList.remove('hit');void a.offsetWidth;a.classList.add('hit')}
+function vfx(){const v=$('#view');v.classList.remove('vfx');void v.offsetWidth;v.classList.add('vfx')}
+$('#nav').addEventListener('click',e=>{const f=e.target.closest('.fh');if(f){toggleFold(f.parentElement);return}const a=e.target.closest('.nav');if(a&&!a.dataset.ext)hit(a)});
 /* sidebar + dashboard + pintasan */
 const EXT=()=>`<div class="grp">TERINTEGRASI</div><a class="nav" role="button" tabindex="0" data-ext="dc" title="Kontrol Gambar Kerja"><span class="ic" style="--c1:#06b6d4;--c2:#3b82f6"><i>📐</i></span><span class="t">Kontrol Gambar</span></a>`;
 const QL=()=>`<div class="ql">${[['dcb','📐','Kontrol Gambar','Revisi & cetak terkendali'],['shb','📑','Sheet Sales Order','Spreadsheet SO'],['smb','🎯','Sasaran Mutu','Capaian Engineering'],['rf','🔄','Muat Ulang','Segarkan data']].map(x=>`<button class="qk" data-q="${x[0]}"><i>${x[1]}</i><span><b>${x[2]}</b><small>${x[3]}</small></span></button>`).join('')}</div>`;
-const openDC=()=>{closeSb();$('#dcb').click()};
+const openDC=()=>{closeSb();const x=document.querySelector('[data-ext]');x&&hit(x);$('#dcb').click()};
 $('#nav').addEventListener('click',e=>{if(e.target.closest('[data-ext]')){e.stopImmediatePropagation();openDC()}},true);
 $('#nav').addEventListener('keydown',e=>{if(e.target.closest('[data-ext]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();openDC()}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('.qk');if(b)$('#'+b.dataset.q).click()});
@@ -561,7 +605,7 @@ function enter(){
  $('#login').style.display='none';$('#app').classList.add('on');
  $('#un').textContent=S.user.nama;$('#ur').textContent=S.user.role;$('#av').textContent=S.user.nama.charAt(0).toUpperCase();
  let n=0,h='';for(const g of MODS){h+=`<div class="grp">${g[0].toUpperCase()}</div>`;for(const m of g[1]){const c=PAL[n%PAL.length];h+=`<a class="nav" role="button" tabindex="0" title="${m[1]}" data-k="${m[0]}"><span class="ic" style="--c1:${c[0]};--c2:${c[1]};--d:${(n*.25)%3}s"><i>${m[2]}</i></span><span class="t">${m[1]}</span></a>`;n++}}
- h+=EXT();h+=MOBX();$('#nav').innerHTML=h;S.boot=go('dash');setTimeout(prefetch,1200)}
+ h+=EXT();h+=MOBX();$('#nav').innerHTML=h;foldify();S.boot=go('dash');setTimeout(prefetch,1200)}
 $('#nav').addEventListener('click',e=>{const a=e.target.closest('.nav');if(a){go(a.dataset.k);closeSb()}});
 $('#nav').addEventListener('keydown',e=>{const a=e.target.closest('.nav');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(a.dataset.k);closeSb()}});
 const closeSb=()=>{$('#side').classList.remove('on');$('#sb').classList.remove('on')};
@@ -573,11 +617,11 @@ const getT=k=>S.cache[k]?Promise.resolve(S.cache[k]):(S.pf[k]||(S.pf[k]=api('tab
 async function prefetch(){const ks=[];MODS.forEach(g=>g[1].forEach(m=>{if(m[0]!=='dash')ks.push(m[0])}));let i=0;const w=async()=>{while(i<ks.length&&S.token){try{await getT(ks[i++])}catch(e){}}};await Promise.all([w(),w()])}
 async function go(k,force){
  S.cur=k;S.q='';S.si=-1;S.pg=1;S.gl=null;S.gc=null;const m=title(k),rf=$('#rf');
- document.querySelectorAll('.nav').forEach(a=>a.classList.toggle('on',a.dataset.k===k));
+ document.querySelectorAll('.nav').forEach(a=>a.classList.toggle('on',a.dataset.k===k));foldSync(k,force);
  $('#ttl').innerHTML=`<span>${m[2]}</span>${m[1]}`;
  const ready=!force&&(k==='dash'?S.cache.dash:S.cache[k]);if(force)delete S.cache[k];
  if(!ready&&!force)$('#view').innerHTML='<div class="pv"><div class="card sk"></div></div>';
- if(force)rf.classList.add('sp');S.charts.forEach(c=>c.destroy());S.charts=[];$('#view').classList.remove('tv');$('#view').scrollTop=0;
+ if(force)rf.classList.add('sp');S.charts.forEach(c=>c.destroy());S.charts=[];$('#view').classList.remove('tv');$('#view').scrollTop=0;if(!force)vfx();
  try{if(k==='dash')await dash(force);else{await getT(k);if(S.cur===k)draw()}}
  catch(e){if(S.cur===k){toast(e.net?'Koneksi ke server gagal':e.message);$('#view').innerHTML=`<div class="emp">⚠️ ${esc(e.message)}${e.net?'<br><br><button class="pg" onclick="go(S.cur,true)">Coba lagi</button>':''}</div>`}}
  rf.classList.remove('sp')}
