@@ -1381,4 +1381,73 @@ const qf=()=>document.querySelectorAll('.qk:not([data-x])').forEach(b=>{const q=
 new MutationObserver(qf).observe(document.body,{childList:true,subtree:true});qf();
 }catch(e){console.warn('patch',e)}})();
 </script>
+<style>
+a[href*="docs.google.com/spreadsheets"],#shb{display:none!important}
+.dch{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 6px;border-radius:12px;border:1px solid #e3d3a4;background:linear-gradient(135deg,#fffdf6,#fff);color:#0f1f3d;font:700 12.5px Manrope,sans-serif;cursor:pointer;box-shadow:0 4px 12px -6px rgba(176,137,46,.5)}
+.dch i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#0f1f3d,#1e3a8a);color:#f5d48a;font-style:normal}.dch.on{background:linear-gradient(135deg,#0f1f3d,#1e3a8a);color:#f5d48a;border-color:#0f1f3d}
+#dcal{position:fixed;z-index:9999;width:300px;padding:16px;border-radius:22px;background:linear-gradient(160deg,#0f1f3d,#1a2f63 60%,#0b1730);color:#e8eefc;box-shadow:0 30px 60px -15px rgba(8,22,48,.6),inset 0 1px 0 rgba(255,255,255,.08);border:1px solid rgba(245,212,138,.25);font-family:Manrope,sans-serif;display:none}
+#dcal.on{display:block;animation:up .2s ease}#dcal .h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}#dcal .h b{font-size:15px;letter-spacing:.3px;color:#f5d48a}
+#dcal button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}#dcal .h button{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.07);font-size:16px}
+#dcal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}#dcal .w{font-size:10.5px;color:#8ea0c8;font-weight:700;padding:4px 0}
+#dcal .d{position:relative;height:34px;border-radius:10px;font-size:12.5px;font-weight:600}#dcal .d:hover{background:rgba(255,255,255,.1)}#dcal .d.x{opacity:.28}
+#dcal .d.e::after{content:'';position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#38bdf8}
+#dcal .d.r{background:rgba(245,212,138,.16);border-radius:0}#dcal .d.s,#dcal .d.t{background:linear-gradient(135deg,#f5d48a,#c9a24a)!important;color:#0f1f3d;border-radius:10px}#dcal .d.td{box-shadow:inset 0 0 0 1.5px rgba(245,212,138,.6)}
+#dcal .p{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}#dcal .p button{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.07);font-size:11.5px;font-weight:700}#dcal .p button:hover{background:rgba(245,212,138,.2);color:#f5d48a}
+#dcal .n{margin-top:10px;font-size:11.5px;color:#8ea0c8}
+.edb{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:9px 16px;border:0;border-radius:12px;background:linear-gradient(135deg,#0f1f3d,#1e3a8a);color:#f5d48a;font:700 13px Manrope,sans-serif;cursor:pointer;box-shadow:0 10px 20px -10px rgba(15,31,61,.7)}
+#edm{position:fixed;inset:0;z-index:9998;display:none;place-items:center;padding:16px;background:rgba(8,22,48,.55);backdrop-filter:blur(6px)}#edm.on{display:grid}
+.edc{width:min(720px,100%);max-height:90vh;display:flex;flex-direction:column;border-radius:24px;background:#fff;overflow:hidden;box-shadow:0 40px 80px -20px rgba(8,22,48,.6);font-family:Manrope,sans-serif}
+.edh{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:linear-gradient(135deg,#0f1f3d,#1e3a8a);color:#fff}.edh small{display:block;color:#f5d48a;font-size:11px;font-weight:700;letter-spacing:.8px}.edh b{font-size:18px}
+.edh button{width:36px;height:36px;border-radius:12px;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer}
+.edg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px 14px;padding:20px 22px;overflow:auto}.edg label span{display:block;margin-bottom:5px;font-size:11.5px;font-weight:700;color:#64748b}
+.edg input{width:100%;box-sizing:border-box;height:40px;padding:0 12px;border:1px solid #dbe4f3;border-radius:11px;font:600 13.5px Manrope,sans-serif;color:#0f1f3d;background:#f8fafc}.edg input:focus{outline:0;border-color:#c9a24a;background:#fff;box-shadow:0 0 0 4px rgba(245,212,138,.3)}.edg input[readonly]{opacity:.6}
+.edf{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid #eef2f7}.edf button{height:42px;padding:0 18px;border-radius:12px;border:0;font:700 13.5px Manrope,sans-serif;cursor:pointer;background:#f1f5f9;color:#0f1f3d}.edf .eds{background:linear-gradient(135deg,#f5d48a,#c9a24a);color:#0f1f3d;box-shadow:0 10px 20px -10px rgba(176,137,46,.8)}
+</style>
+<script>
+(function(){try{
+const SO='Sales_Order',MNL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],p2=n=>String(n).padStart(2,'0');
+const dk=v=>{const m=DTR.exec(String(v==null?'':v).trim());return m?(m[1]?+m[3]*1e4+ +m[2]*100+ +m[1]:+m[4]*1e4+ +m[5]*100+ +m[6]):0};
+const ymd=t=>t.getFullYear()*1e4+(t.getMonth()+1)*100+t.getDate();
+const dcI=d=>{const M=meta2(d),c=d.cols;return M.dt.find(i=>/tanggal.?so|tgl.?so|order|po/i.test(c[i]))??M.dt.find(i=>/tgl|tanggal|date/i.test(c[i]))??M.dt[0]??-1};
+/* kartu aksi cepat SO -> buka modul Sales Order */
+const qso=()=>document.querySelectorAll('.qk[data-q="shb"]:not([data-so])').forEach(b=>{b.dataset.so=1;const t=b.querySelector('b'),s=b.querySelector('small');t&&(t.textContent='Sales Order');s&&(s.textContent='Edit data & kalender');b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();go(SO)},true)});
+new MutationObserver(qso).observe(document.body,{childList:true,subtree:true});qso();
+/* filter rentang tanggal */
+const _v=view;view=function(){const d=S.cache[S.cur],R=S.dr;if(!R||R.k!==S.cur||!d)return _v.apply(this,arguments);const ci=dcI(d);if(ci<0)return _v.apply(this,arguments);
+ const all=d.rows,ix=d.ix;d.rows=all.filter(r=>{const k=dk(r[ci]);return k&&k>=R.a&&k<=R.b});d.ix=null;try{return _v.apply(this,arguments)}finally{d.rows=all;d.ix=ix}};
+const C=document.createElement('div');C.id='dcal';document.body.appendChild(C);let cm,sel=null;
+const fmt=k=>(k%100)+' '+MNL[(k/100|0)%100-1].slice(0,3)+' '+(k/1e4|0);
+function cal(){const d=S.cache[S.cur],ci=dcI(d),has=new Set(d.rows.map(r=>dk(r[ci])).filter(Boolean)),R=S.dr&&S.dr.k===S.cur?S.dr:null,y=cm.getFullYear(),m=cm.getMonth(),f=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),td=ymd(new Date());
+ let g=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(x=>`<span class="w">${x}</span>`).join('');for(let i=0;i<f;i++)g+='<span></span>';
+ for(let i=1;i<=n;i++){const k=y*1e4+(m+1)*100+i,a=sel||R&&R.a,b=sel?0:R&&R.b;let c='d'+(has.has(k)?' e':'')+(k===td?' td':'')+(k===a?' s':'')+(k===b?' t':'')+(a&&b&&k>a&&k<b?' r':'');g+=`<button class="${c}" data-k="${k}">${i}</button>`}
+ const cnt=R?d.rows.filter(r=>{const k=dk(r[ci]);return k>=R.a&&k<=R.b}).length:0;
+ C.innerHTML=`<div class="h"><button data-m="-1">‹</button><b>${MNL[m]} ${y}</b><button data-m="1">›</button></div><div class="g">${g}</div><div class="n">${sel?'Pilih tanggal akhir…':R?fmt(R.a)+' – '+fmt(R.b)+' · '+cnt+' SO':'Klik tanggal awal lalu tanggal akhir. Titik biru = ada SO.'}</div><div class="p"><button data-p="t">Hari ini</button><button data-p="w">7 hari</button><button data-p="m">Bulan ini</button><button data-p="l">Bulan lalu</button><button data-p="y">Tahun ini</button><button data-p="c">Reset</button></div>`}
+function setR(a,b){S.dr=a?{k:S.cur,a:Math.min(a,b),b:Math.max(a,b)}:null;sel=null;S.pg=1;draw();cal()}
+C.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;e.stopPropagation();
+ if(t.dataset.m){cm.setMonth(cm.getMonth()+ +t.dataset.m);cal()}
+ else if(t.dataset.k){const k=+t.dataset.k;if(!sel){sel=k;cal()}else setR(sel,k)}
+ else if(t.dataset.p){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),q=t.dataset.p;q==='c'?setR(0):q==='t'?setR(ymd(n),ymd(n)):q==='w'?setR(ymd(new Date(y,m,n.getDate()-6)),ymd(n)):q==='m'?setR(ymd(new Date(y,m,1)),ymd(new Date(y,m+1,0))):q==='l'?setR(ymd(new Date(y,m-1,1)),ymd(new Date(y,m,0))):setR(y*1e4+101,y*1e4+1231)}});
+document.addEventListener('click',e=>{if(!e.target.closest('#dcal,.dch'))C.classList.remove('on')});
+const _dF2=drawF;drawF=function(){const o=_dF2.apply(this,arguments),d=S.cache[S.cur];if(S.cur!==SO||!d||dcI(d)<0)return o;const g=$('#view label.gs');if(!g)return o;
+ const R=S.dr&&S.dr.k===S.cur?S.dr:null,b=document.createElement('button');b.type='button';b.className='dch'+(R?' on':'');
+ b.innerHTML=`<i><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>${R?fmt(R.a)+' – '+fmt(R.b):'Semua tanggal'}`;
+ b.onclick=e=>{e.stopPropagation();if(C.classList.toggle('on')){const r=b.getBoundingClientRect();cm=R?new Date(R.a/1e4|0,(R.a/100|0)%100-1,1):new Date();cal();C.style.top=Math.min(r.bottom+8,innerHeight-C.offsetHeight-10)+'px';C.style.left=Math.max(10,Math.min(r.left,innerWidth-310))+'px'}};
+ g.parentNode.insertBefore(b,g);return o};
+/* edit data SO */
+const E=document.createElement('div');E.id='edm';document.body.appendChild(E);
+function edOpen(r){const d=S.cache[S.cur],M=meta2(d);
+ E.innerHTML=`<div class="edc"><div class="edh"><div><small>EDIT SALES ORDER</small><b>${esc(String(r[0]))}</b></div><button data-c>✕</button></div><div class="edg">${d.cols.map((c,i)=>{const v=r[i]==null?'':r[i],dt=M.dt.includes(i),k=dk(v),val=dt&&k?(k/1e4|0)+'-'+p2((k/100|0)%100)+'-'+p2(k%100):v;
+  return`<label><span>${esc(c.replace(/_/g,' '))}</span><input data-i="${i}" type="${dt?'date':typeof v==='number'?'number':'text'}" step="any" value="${esc(String(val))}"${i===0?' readonly':''}></label>`}).join('')}</div><div class="edf"><button data-c>Batal</button><button class="eds">Simpan perubahan</button></div></div>`;
+ E.classList.add('on');E.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>E.classList.remove('on'));
+ E.querySelector('.eds').onclick=async e=>{const bt=e.currentTarget,vals={},nv={};
+  E.querySelectorAll('input[data-i]').forEach(x=>{const i=+x.dataset.i;let v=x.value;if(x.type==='date'&&v){const p=v.split('-');v=p[2]+'-'+p[1]+'-'+p[0]}else if(x.type==='number'&&v!=='')v=+v;if(String(v)!==String(r[i]==null?'':r[i])){vals[d.cols[i]]=v;nv[i]=v}});
+  if(!Object.keys(vals).length){toast('Tidak ada perubahan');return}
+  bt.disabled=true;bt.textContent='Menyimpan…';
+  try{await api('updateRow',{sheet:S.cur,keyCol:d.cols[0],keyVal:r[0],idx:d.rows.indexOf(r),values:vals});
+   Object.keys(nv).forEach(i=>r[i]=nv[i]);d.ix=null;delete d._m;delete d._kd;delete S.cache.dash;E.classList.remove('on');draw(1);fill(r);toast('Sales Order berhasil diperbarui')}
+  catch(err){toast('Gagal menyimpan: '+(err&&err.message||err));bt.disabled=false;bt.textContent='Simpan perubahan'}}}
+const _fl=fill;fill=function(r){const o=_fl.apply(this,arguments);if(S.cur===SO){const p=wide()?$('#dp'):$('#md');if(p&&!p.querySelector('.edb')){const b=document.createElement('button');b.className='edb';
+ b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit data';b.onclick=()=>edOpen(r);p.prepend(b)}}return o};
+}catch(e){console.warn('patch SO',e)}})();
+</script>
 </body></html>
