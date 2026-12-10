@@ -1112,13 +1112,18 @@ const _dh=dhtml;dhtml=function(r){let h=_dh(r);const d=S.cache[S.cur],hb=d&&hub(
 /* ===== FOTO: kolom foto (NCR, Welder, dsb.) tampil sebagai galeri di panel detail + pratinjau layar penuh ===== */
 (()=>{
 const PN=/(^|[^a-z])(foto|photo|picture|image|img|bukti|lampiran|dokumentasi)/i,IMG=/\.(jpe?g|png|gif|webp|bmp|heic)(\?|#|$)|googleusercontent\.com|^data:image\//i,
-urls=v=>String(v==null?'':v).match(/https?:\/\/[^\s,;|"'<>]+|data:image\/[^\s,;|"'<>]+/gi)||[],
+B64=/^(\/9j\/|iVBORw0KGgo|R0lGOD|UklGR)[A-Za-z0-9+\/=\s]{40,}$/,MIME=[['/9j/','jpeg'],['iVBOR','png'],['R0lGO','gif'],['UklGR','webp']],
+urls=v=>{const s=String(v==null?'':v).trim();if(B64.test(s)){const t=s.replace(/\s+/g,''),m=MIME.find(x=>t.startsWith(x[0]));return['data:image/'+m[1]+';base64,'+t]}
+ return s.match(/data:image\/[a-z+.-]+;base64,[A-Za-z0-9+\/=]+|https?:\/\/[^\s,;|"'<>]+/gi)||[]},
 did=u=>{const m=/drive\.google\.com\/file\/d\/([^\/?#]+)/.exec(u)||/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([^&#]+)/.exec(u);return m&&m[1]},
 src=(u,w)=>{const i=did(u);return i?'https://drive.google.com/thumbnail?id='+i+'&sz=w'+w:u},
 PH={items:[]};
-const ph=d=>d._ph||(d._ph=d.cols.map((c,i)=>i).filter(i=>PN.test(d.cols[i])||d.rows.slice(0,200).some(r=>IMG.test(String(r[i]))&&urls(r[i]).length)));
+const ph=d=>d._ph||(d._ph=d.cols.map((c,i)=>i).filter(i=>PN.test(d.cols[i])||d.rows.slice(0,200).some(r=>{const u=urls(r[i]);return u.length&&(u[0].indexOf('data:')===0||IMG.test(u[0]))})));
 /* kolom foto tidak ikut jadi kolom daftar */
-const _m2=meta2;meta2=function(d){const f=!d._m,m=_m2(d);if(f&&d.cols){const P=ph(d);if(P.length){m.kc=m.kc.filter(i=>!P.includes(i));if(!m.kc.length)m.kc=[0]}}return m};
+const _m2=meta2;meta2=function(d){const f=!d._m,m=_m2(d);if(f&&d.cols){const P=ph(d);if(P.length){m.kc=m.kc.filter(i=>!P.includes(i));if(!m.kc.length)m.kc=[0];m.fc=m.fc.filter(x=>!P.includes(x.i))}}return m};
+/* pencarian tidak membaca kode foto; Excel/PDF/Print tidak memuat kolom foto */
+const _vw2=view;view=function(){const d=S.cache[S.cur];if(d&&d.cols&&d.rows&&!d.ix){const P=ph(d);if(P.length)d.ix=d.rows.map(x=>x.map((v,i)=>P.includes(i)?'':v).join('\u0001').toLowerCase())}return _vw2.apply(this,arguments)};
+const _mt=meta;meta=function(){const m=_mt(),d=S.cache[S.cur],P=d&&d.cols?ph(d):[];if(P.length){const k=m.v.cols.map((_,i)=>i).filter(i=>!P.includes(i));m.v={cols:k.map(i=>m.v.cols[i]),rows:m.v.rows.map(r=>k.map(i=>r[i]))};m.cols=k.map(i=>m.cols[i])}return m};
 function gal(d,r){const by=new Map(),it=[];ph(d).forEach(i=>urls(r[i]).forEach(u=>{const x={u,l:d.cols[i].replace(/_/g,' ')};(by.get(x.l)||by.set(x.l,[]).get(x.l)).push(x)}));
  if(!by.size)return'';let n=0;const g=[...by].map(([l,a])=>`<small>${esc(l)}</small><div class="phg">${a.map(x=>{it.push(x);return`<button class="pht" data-pi="${n++}" aria-label="Buka foto ${esc(l)}"><img loading="lazy" referrerpolicy="no-referrer" alt="${esc(l)}" src="${esc(src(x.u,400))}"></button>`}).join('')}</div>`).join('');
  PH.items=it;return`<div class="phx"><h4>📷 Foto <em>${it.length}</em></h4>${g}</div>`}
@@ -1130,7 +1135,7 @@ const lb=document.createElement('div');lb.id='lb';lb.setAttribute('role','dialog
 lb.innerHTML='<div class="lt"><b></b><a target="_blank" rel="noopener">Tab baru ↗</a><button data-l="x" aria-label="Tutup">✕</button></div><div class="lv"><button data-l="-1" aria-label="Sebelumnya">‹</button><img alt=""><button data-l="1" aria-label="Berikutnya">›</button></div>';document.body.appendChild(lb);
 const im=lb.querySelector('img');let ix=0;
 im.onerror=()=>toast('Foto tidak dapat dimuat. Pastikan akses file: “Siapa saja yang memiliki link”.');
-const show=i=>{const L=PH.items;if(!L.length)return;ix=(i+L.length)%L.length;const x=L[ix];lb.classList.remove('z');im.src=src(x.u,1600);lb.querySelector('b').textContent=x.l+' ('+(ix+1)+'/'+L.length+')';lb.querySelector('a').href=x.u;
+const show=i=>{const L=PH.items;if(!L.length)return;ix=(i+L.length)%L.length;const x=L[ix];lb.classList.remove('z');im.src=src(x.u,1600);lb.querySelector('b').textContent=x.l+' ('+(ix+1)+'/'+L.length+')';const a=lb.querySelector('a');a.href=x.u;if(x.u.indexOf('data:')===0){a.textContent='Unduh ↓';a.removeAttribute('target');a.download=x.l.replace(/\s+/g,'_')+'.'+(/data:image\/(\w+)/.exec(x.u)||[0,'jpg'])[1]}else{a.textContent='Tab baru ↗';a.target='_blank';a.removeAttribute('download')}
  lb.querySelectorAll('[data-l="-1"],[data-l="1"]').forEach(b=>b.style.visibility=L.length>1?'':'hidden');lb.classList.add('on')},hide=()=>{lb.classList.remove('on','z');im.removeAttribute('src')};
 document.addEventListener('click',e=>{const t=e.target,b=t.closest('.pht');
  if(b&&b.dataset.pi!=null){show(+b.dataset.pi);return}
