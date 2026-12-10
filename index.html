@@ -1142,4 +1142,18 @@ document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;
 document.addEventListener('error',e=>{const t=e.target,b=t.tagName==='IMG'&&t.closest('.pht');if(!b)return;b.disabled=true;b.removeAttribute('data-pi');b.innerHTML='<span class="phe">Foto tidak dapat dimuat. Pastikan akses file “Siapa saja yang memiliki link”.</span>'},true);
 })();
 </script>
+<style>
+/* ===== TABEL RAPI: rata kiri, lebar kolom mengikuti isi, angka rata kanan ===== */
+.lw{text-align:left}
+.rh,.rw{grid-template-columns:var(--gt,repeat(var(--n),minmax(0,1fr)));column-gap:18px}
+.rh span,.rw>span{text-align:left}
+@media(min-width:861px){.rh span.nr,.rw>span.nr{text-align:right;font-variant-numeric:tabular-nums;padding-right:12px}}
+</style>
+<script>
+(()=>{const _d=drawF;drawF=function(){_d.apply(this,arguments);const w=$('#view .lw'),d=S.cache[S.cur];if(!w||!d||!d.cols)return;
+ const kc=meta2(d).kc,R=d.rows.slice(0,60),
+ W=kc.map(i=>Math.round(Math.min(34,Math.max(9,R.reduce((a,r)=>a+String(r[i]==null?'':r[i]).length,0)/(R.length||1),String(d.cols[i]).length*.9))));
+ w.style.setProperty('--gt',W.map(x=>`minmax(0,${x}fr)`).join(' '));
+ kc.forEach((i,j)=>{if(R.some(r=>num(r[i]))&&R.every(r=>r[i]===''||r[i]==null||num(r[i])))w.querySelectorAll('.rh span:nth-child('+(j+1)+'),.rw>span:nth-child('+(j+1)+')').forEach(e=>e.classList.add('nr'))})}})();
+</script>
 </body></html>
