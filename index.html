@@ -480,6 +480,28 @@ body.pd .rw{min-height:34px}
 .rw>span:not(:first-child)::before{content:attr(data-l) " ";color:#94a3b8;font-size:11px}.gh2{top:0}.lw{max-height:calc(100dvh - 330px);min-height:300px}.df{grid-template-columns:1fr}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+/* ===== LOGIN v3: modern, elegan, profesional ===== */
+#login{background:radial-gradient(80vmax 60vmax at 10% -5%,#15509f,transparent 62%),radial-gradient(60vmax 50vmax at 100% 105%,#6d1422,transparent 58%),#061a44}
+#lc{width:min(420px,92vw);padding:42px 38px 26px;border-radius:26px;background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.7);box-shadow:0 44px 100px rgba(2,10,35,.6),inset 0 1px 0 #fff;-webkit-backdrop-filter:none;backdrop-filter:none;color:#0b2a63}
+.lp{background:none;border-radius:0;padding:0;margin:0 auto 20px;box-shadow:none}.lp img{height:50px}
+#lc h1{color:#0b2a63;font-size:25px;font-weight:800;letter-spacing:-.4px;line-height:1.2}
+#lc h1::after{content:"";display:block;width:58px;height:3px;margin:13px auto 0;border-radius:3px;background:linear-gradient(90deg,#0f3f8f 68%,#c8202f 68%)}
+#lc p{color:#5b6b85;margin:14px 0 28px;font-size:13px;line-height:1.5}
+.fg{margin-bottom:16px}
+.fg span{font-size:0;display:grid;place-items:center;width:20px;height:20px;left:15px}
+.fg span svg{width:19px;height:19px;stroke:#7a8aa5;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.fg:focus-within>span:first-child svg,.fg .eye:hover svg{stroke:#0f3f8f}
+.fg .eye{left:auto;right:13px}
+.fg select,.fg input{height:50px;padding:0 46px;border:1px solid #d3dcec;border-radius:13px;background:#f5f8fd;color:#0b2a63;font-weight:600}
+.fg select{background:#f5f8fd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a8aa5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 15px center/16px}
+.fg input::placeholder{color:#93a2bb;font-weight:500}
+.fg select:focus,.fg input:focus{background-color:#fff;border-color:#0f3f8f;box-shadow:0 0 0 4px rgba(15,63,143,.13)}
+#lc .btn{height:50px;padding:0;margin-top:6px;border-radius:13px;font-size:15px;letter-spacing:.2px;background:linear-gradient(135deg,#1a56b8,#0b2a63);box-shadow:0 12px 26px rgba(11,42,99,.35)}
+#lc .btn:hover{box-shadow:0 16px 32px rgba(11,42,99,.45);filter:brightness(1.08)}
+.lf{display:block;margin-top:22px;padding-top:16px;border-top:1px solid #e6ecf6;text-align:center;font-size:11.5px;color:#8696b0}
+@media(max-width:860px){#lc{padding:34px 24px 22px;width:min(420px,100%)}}
+</style>
 </head><body>
 
 <div id="load"><div class="ls"><div class="lo"><svg viewBox="0 0 120 120"><circle class="t" cx="60" cy="60" r="52"/><circle class="g" cx="60" cy="60" r="52"/></svg><img data-ic alt=""></div>
@@ -489,10 +511,10 @@ body.pd .rw{min-height:34px}
 <div id="login"><canvas id="cv"></canvas>
  <div id="lc">
   <div class="lp"><img data-lg alt="PT Murinda Sentra Baja"></div><h1>ERP Engineering</h1><p>Buildup Konstruksi Baja &amp; Komponen Alat Berat</p>
-  <div class="fg"><span>👤</span><select id="user"><option value="">Memuat pengguna…</option></select></div>
+  <div class="fg"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><select id="user"><option value="">Memuat pengguna…</option></select></div>
   <div id="diag"></div>
-  <div class="fg"><span>🔐</span><input id="pass" type="password" placeholder="Masukkan password" autocomplete="current-password"><span class="eye" id="eye">👁️</span></div>
-  <button class="btn rip" id="go">Masuk ke Sistem</button>
+  <div class="fg"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span><input id="pass" type="password" placeholder="Masukkan password" autocomplete="current-password"><span class="eye" id="eye" role="button" aria-label="Tampilkan password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span></div>
+  <button class="btn rip" id="go">Masuk ke Sistem</button><small class="lf">PT Murinda Sentra Baja · Engineering Department</small>
  </div>
 </div>
 
@@ -545,7 +567,7 @@ const MODS=[
 ['Utama',[['dash','Dashboard','📊']]],
 ['Transaksi',[['Sales_Order','Sales Order','🧾'],['Work_Order','Work Order','🛠️'],['Progress_Produksi','Progress Produksi','📈'],['Permintaan_Material','Permintaan Material','📦'],['Stock_Material','Stok Material','🏭'],['Delivery','Pengiriman','🚚']]],
 ['Quality Control',[['QC_Inspection','QC Inspection','✅'],['NDT_Report','Laporan NDT','🔬'],['NCR','NCR','⚠️']]],
-['Data Induk',[['Master_Customer','Customer','🤝'],['Master_Brand_Model','Brand & Model','🚜'],['Master_Produk','Produk','⚙️'],['Master_Material','Material','🔩'],['Master_Supplier','Supplier','🏢'],['Master_BOM','Bill of Material','🧩'],['Master_WPS_PQR','WPS / PQR','🔥'],['Master_Welder','Welder','👷'],['Master_Drawing','Gambar Teknik','📐']]]];
+['Data Induk',[['Master_Customer','Customer','🤝'],['Master_Brand_Model','Brand & Model','🚜'],['Master_Produk','Produk','⚙️'],['Master_Material','Material','🔩'],['Master_Supplier','Supplier','🏢'],['Master_BOM','Bill of Material','🧩'],['Master_WPS_PQR','WPS / PQR','🔥'],['Master_Welder','Welder','👷'],['Master_Drawing','Gambar Teknik','📐'],['Dokumen_Referensi','Dokumen Referensi','📚']]]];
 const PAL=[['#2f7bea','#0f3f8f'],['#f59e0b','#ef4444'],['#06b6d4','#3b82f6'],['#22c55e','#14b8a6'],['#ec4899','#f43f5e'],['#a855f7','#6366f1'],['#f97316','#eab308']];
 const CH=['#1e5bb8','#06b6d4','#22c55e','#f59e0b','#ef4444','#a855f7','#ec4899'];
 const S={token:null,user:null,cache:{},cur:'dash',q:'',si:-1,sd:1,pg:1,ps:25,charts:[],pf:{}};
@@ -1043,6 +1065,32 @@ const deco=()=>{if(S.cur!=='dash')return;
  document.querySelectorAll('#view .kpi').forEach((c,i)=>{if(KN[i]){c.tabIndex=0;c.setAttribute('role','button');c.title='Buka '+title(KN[i][0])[1]}});
  document.querySelectorAll('#view tbody tr').forEach(r=>{if(r.cells.length>1)r.title='Buka di Sales Order'})};
 new MutationObserver(deco).observe($('#view'),{childList:true});deco();
+})();
+</script>
+<script>
+/* ===== DATA TERKAIT: acuan = Kode Serial di Sales Order ===== */
+(()=>{
+const SRC=/^(kode_?serial|serial number)$/i,sc=T=>T.cols.findIndex(c=>SRC.test(c)),
+cv=(T,r,c)=>{const i=T.cols.indexOf(c);return i<0?'':lc(r[i])},
+kd=D=>D.cols.findIndex(c=>/kode.*standar/i.test(c)),sx=B=>B.cols.findIndex(c=>/standar/i.test(c)),px=B=>B.cols.findIndex(c=>/^part no/i.test(c));
+function hub(d,r){const so=S.cache.Sales_Order;if(!so||!d.cols)return null;if(d===so)return r;const i=sc(d);if(i<0)return null;const v=lc(r[i]),j=sc(so);return v?so.rows.find(x=>lc(x[j])===v)||null:null}
+const _rel=rel;
+rel=function(d,r){const so=S.cache.Sales_Order,D=S.cache.Dokumen_Referensi,B=S.cache.Master_BOM,h=hub(d,r),out=[],ord=MODS.flatMap(g=>g[1].map(x=>x[0])),add=(k,rows)=>{if(rows.length)out.push({k,T:S.cache[k],rows})};
+ if(S.cur==='Dokumen_Referensi'&&D&&B){const n=nrm(r[kd(D)]),m=/(\d{5})$/.exec(n),i=sx(B),p=px(B);add('Master_BOM',B.rows.filter(x=>n&&(nrm(x[i])===n||m&&String(x[p]).indexOf(m[1])===0)));return out}
+ if(!h||!so)return _rel(d,r);
+ const sv=cv(so,h,'Kode_Serial'),part=cv(so,h,'Part Number'),unit=cv(so,h,'Unit Number'),kp=cv(so,h,'Kode_Produk');
+ for(const k in S.cache){const T=S.cache[k];if(k===S.cur||k==='dash'||!T||!T.rows||!T.cols)continue;const si=sc(T);let f=null;
+  if(si>=0)f=x=>lc(x[si])===sv;
+  else if(k==='Master_Drawing')f=x=>cv(T,x,'No_Gambar')===part;
+  else if(k==='Master_Produk')f=x=>cv(T,x,'Kode_Produk')===kp;
+  else if(k==='Master_BOM')f=x=>cv(T,x,'Produk')===unit;
+  else if(k==='Master_Brand_Model')f=x=>cv(T,x,'Part Number')===part;
+  if(f)add(k,T.rows.filter(f))}
+ if(D&&B&&S.cur!=='Dokumen_Referensi'&&unit){const bm=B.rows.filter(x=>cv(B,x,'Produk')===unit),i=sx(B),p=px(B),ns=new Set(bm.map(x=>nrm(x[i])).filter(n=>n.length>=6)),pf=new Set(bm.map(x=>String(x[p]).slice(0,5)).filter(s=>/^\d{5}$/.test(s))),k=kd(D);
+  add('Dokumen_Referensi',D.rows.filter(x=>{const n=nrm(x[k]);return ns.has(n)||[...pf].some(s=>n.endsWith(s))}))}
+ return out.sort((a,b)=>ord.indexOf(a.k)-ord.indexOf(b.k))};
+const _dh=dhtml;dhtml=function(r){let h=_dh(r);const d=S.cache[S.cur],hb=d&&hub(d,r);
+ if(hb){const so=S.cache.Sales_Order;h=h.replace('<div class="pr">',m=>m+'<p class="mt" style="margin-bottom:12px">Acuan relasi: Kode Serial <b>'+esc(hb[sc(so)])+'</b> (Sales Order)</p>')}return h};
 })();
 </script>
 </body></html>
